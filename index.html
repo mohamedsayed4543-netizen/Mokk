@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>اختبار محور التربوي - إعداد مستر محمد سيد</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+:root{
+  --bg:#080c18;
+  --surface:#101424;
+  --card:#161c32;
+  --card2:#1e2540;
+  --accent:#7c6af7;
+  --accent2:#b8a4ff;
+  --gold:#f0b429;
+  --green:#22c55e;
+  --red:#ef4444;
+  --text:#e8eaf6;
+  --muted:#7b82a8;
+  --border:rgba(124,106,247,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* COVER */
+#cover{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:30px 20px;text-align:center;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(124,106,247,0.18) 0%,transparent 70%);
+  position:relative;overflow:hidden;
+}
+#cover::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237c6af7' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.cover-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(124,106,247,0.12);border:1px solid rgba(124,106,247,0.3);
+  border-radius:99px;padding:7px 20px;font-size:0.82rem;color:var(--accent2);
+  font-weight:700;margin-bottom:28px;
+}
+#cover h1{font-size:clamp(1.8rem,6vw,3rem);font-weight:900;line-height:1.2;margin-bottom:14px}
+#cover h1 span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.cover-sub{color:var(--muted);font-size:0.95rem;line-height:1.8;max-width:480px;margin:0 auto 30px}
+.cover-meta{
+  display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;
+}
+.meta-chip{
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:10px 18px;font-size:0.85rem;color:var(--muted);
+  display:flex;align-items:center;gap:8px;
+}
+.meta-chip strong{color:var(--text)}
+.btn-start{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:white;border:none;border-radius:14px;
+  padding:18px 50px;font-family:'Tajawal',sans-serif;
+  font-size:1.1rem;font-weight:800;cursor:pointer;
+  box-shadow:0 8px 32px rgba(124,106,247,0.35);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.btn-start:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(124,106,247,0.5)}
+.prep-note{
+  margin-top:20px;font-size:0.78rem;color:var(--muted);
+}
+.cover-footer{
+  position:absolute;bottom:20px;left:0;right:0;text-align:center;
+  font-size:0.78rem;color:var(--muted);
+}
+.cover-footer a{color:var(--accent2);text-decoration:none}
+
+/* QUIZ */
+#quiz{display:none;min-height:100vh;padding-bottom:40px}
+
+/* TOP BAR */
+.topbar{
+  background:rgba(16,20,36,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  position:sticky;top:0;z-index:50;
+}
+.topbar-brand{font-size:0.82rem;font-weight:700;color:var(--accent2)}
+.timer-wrap{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card2);border:2px solid var(--border);
+  border-radius:10px;padding:7px 16px;
+}
+#timer-disp{
+  font-size:1.4rem;font-weight:900;color:var(--gold);
+  letter-spacing:2px;min-width:52px;text-align:center;
+  font-feature-settings:'tnum';
+}
+#timer-disp.danger{color:var(--red);animation:blink 0.7s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.timer-bar-wrap{position:relative;height:4px;background:var(--card2)}
+.timer-bar{height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 0.1s linear}
+
+/* PROGRESS */
+.prog-section{padding:16px 20px 0;max-width:720px;margin:0 auto}
+.prog-info{display:flex;justify-content:space-between;font-size:0.8rem;color:var(--muted);margin-bottom:8px}
+.prog-bg{background:var(--card);border-radius:99px;height:6px;overflow:hidden}
+.prog-fill{height:6px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width 0.4s}
+
+/* MAIN */
+.quiz-main{max-width:720px;margin:0 auto;padding:20px 20px 30px}
+.score-row{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.score-badge{
+  background:var(--card2);border:1px solid var(--border);border-radius:8px;
+  padding:6px 14px;font-size:0.82rem;color:var(--accent2);font-weight:700;
+}
+
+/* Q CARD */
+.q-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:26px;margin-bottom:20px;
+  box-shadow:0 4px 24px rgba(0,0,0,0.3);
+}
+.q-num{font-size:0.72rem;color:var(--muted);font-weight:700;letter-spacing:1px;margin-bottom:12px}
+.q-text{font-size:1.1rem;font-weight:700;line-height:1.75;color:var(--text)}
+
+/* OPTIONS */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:12px;padding:14px 16px;
+  color:var(--text);font-family:'Tajawal',sans-serif;
+  font-size:0.97rem;font-weight:600;cursor:pointer;
+  text-align:right;display:flex;align-items:center;gap:10px;
+  transition:border-color 0.2s,background 0.2s,transform 0.1s;
+}
+.opt:hover:not(:disabled){border-color:var(--accent);background:rgba(124,106,247,0.1);transform:translateY(-2px)}
+.opt:active:not(:disabled){transform:scale(0.98)}
+.opt.correct{border-color:var(--green);background:rgba(34,197,94,0.12);color:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(239,68,68,0.12);color:var(--red)}
+.opt:disabled{cursor:not-allowed}
+.opt-ltr{
+  width:28px;height:28px;border-radius:50%;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.78rem;font-weight:900;flex-shrink:0;
+}
+.opt.correct .opt-ltr{background:var(--green);color:#fff}
+.opt.wrong .opt-ltr{background:var(--red);color:#fff}
+
+/* FEEDBACK */
+#fb{display:none;border-radius:12px;padding:14px 18px;font-size:0.95rem;font-weight:700;margin-bottom:18px;text-align:center}
+#fb.show{display:block}
+#fb.cf{background:rgba(34,197,94,0.1);border:1px solid var(--green);color:var(--green)}
+#fb.wf{background:rgba(239,68,68,0.1);border:1px solid var(--red);color:var(--red)}
+
+/* BTN ROW */
+.btn-row{display:flex;gap:12px}
+.btn-next{
+  flex:1;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:white;border:none;border-radius:12px;padding:14px;
+  font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;
+  display:none;transition:opacity 0.2s,transform 0.1s;
+}
+.btn-next:hover{opacity:0.9;transform:translateY(-1px)}
+.btn-end{
+  background:var(--card2);color:var(--muted);border:1px solid var(--border);
+  border-radius:12px;padding:14px 20px;
+  font-family:'Tajawal',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;
+  transition:border-color 0.2s;
+}
+.btn-end:hover{border-color:var(--red);color:var(--red)}
+
+/* RESULT */
+#result{
+  display:none;min-height:100vh;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(124,106,247,0.14) 0%,transparent 70%);
+  padding:40px 20px;
+}
+.res-inner{max-width:600px;margin:0 auto;text-align:center}
+.res-circle{
+  width:150px;height:150px;border-radius:50%;
+  border:4px solid var(--accent);margin:0 auto 28px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle,rgba(124,106,247,0.1),transparent);
+  box-shadow:0 0 40px rgba(124,106,247,0.2);
+}
+.res-pct{font-size:2.8rem;font-weight:900;color:var(--accent2)}
+.res-lbl{font-size:0.72rem;color:var(--muted)}
+.res-title{font-size:1.7rem;font-weight:900;margin-bottom:8px}
+.res-msg{color:var(--muted);font-size:0.95rem;margin-bottom:30px;line-height:1.7}
+.res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
+.stat-b{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 10px}
+.stat-n{font-size:1.5rem;font-weight:900}
+.stat-l{font-size:0.72rem;color:var(--muted)}
+.sc .stat-n{color:var(--green)}
+.sw .stat-n{color:var(--red)}
+.st .stat-n{color:var(--gold)}
+.btn-restart{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:white;border:none;border-radius:14px;padding:16px 44px;
+  font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;
+  margin-bottom:20px;
+}
+.review-section{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:20px;text-align:right;margin-top:24px;
+}
+.review-title{font-size:1rem;font-weight:800;margin-bottom:16px;color:var(--accent2)}
+.review-item{
+  padding:14px 0;border-bottom:1px solid rgba(124,106,247,0.1);
+}
+.review-item:last-child{border-bottom:none}
+.ri-num{font-size:0.72rem;color:var(--muted);margin-bottom:6px}
+.ri-q{font-size:0.88rem;font-weight:700;line-height:1.6;margin-bottom:8px}
+.ri-row{display:flex;flex-direction:column;gap:4px}
+.ri-ans{font-size:0.82rem;padding:4px 10px;border-radius:6px}
+.ri-ans.c{background:rgba(34,197,94,0.1);color:var(--green)}
+.ri-ans.w{background:rgba(239,68,68,0.1);color:var(--red)}
+.ri-ans.r{background:rgba(34,197,94,0.07);color:var(--green);border:1px dashed var(--green)}
+
+/* CONTACT FOOTER */
+.contact-bar{
+  background:var(--card);border-top:1px solid var(--border);
+  padding:14px 20px;text-align:center;font-size:0.78rem;
+}
+.contact-bar a{color:var(--accent2);text-decoration:none;font-weight:700}
+
+@media(max-width:480px){
+  .topbar{padding:10px 14px}
+  .quiz-main,.prog-section{padding-left:14px;padding-right:14px}
+  .q-card{padding:18px}
+  .res-stats{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <div class="cover-badge">📚 اختبار محور التربوي</div>
+  <h1>اختبار <span>التنظيم والإدارة</span><br/>للجهاز المركزي</h1>
+  <p class="cover-sub">اختبار إلكتروني محاكي لاختبارات الجهاز المركزي للتنظيم والإدارة<br/>يحتوي على أسئلة وردت فعلياً في الاختبارات</p>
+  <div class="cover-meta">
+    <div class="meta-chip">🎯 <strong>50 سؤال</strong> تربوي</div>
+    <div class="meta-chip">⏱ <strong>30 ثانية</strong> لكل سؤال</div>
+    <div class="meta-chip">⭐ <strong>10 نقاط</strong> للإجابة الصحيحة</div>
+  </div>
+  <button class="btn-start" onclick="startQuiz()">🚀 ابدأ الاختبار الآن</button>
+  <p class="prep-note">تأكد من جاهزيتك — الوقت يبدأ مع أول سؤال</p>
+  <div class="cover-footer">
+    إعداد: <strong>مستر محمد سيد</strong> &amp; <strong>مس نورهان إبراهيم</strong> | 
+    <a href="https://wa.me/201505191893">واتس: 015051918193</a> | مقدم من صفحة ببساطة
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz">
+  <div class="topbar">
+    <div class="topbar-brand">🎓 اختبار التربوي</div>
+    <div class="timer-wrap">
+      <span>⏱</span>
+      <span id="timer-disp">00:30</span>
+    </div>
+  </div>
+  <div class="timer-bar-wrap"><div class="timer-bar" id="tbar" style="width:100%"></div></div>
+
+  <div class="prog-section">
+    <div class="prog-info">
+      <span id="prog-txt">السؤال 1 من 50</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="prog-bg"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="quiz-main">
+    <div class="score-row">
+      <div class="score-badge">⭐ النقاط: <span id="score-disp">0</span></div>
+    </div>
+    <div class="q-card">
+      <div class="q-num" id="q-num">السؤال 1</div>
+      <div class="q-text" id="q-text">...</div>
+    </div>
+    <div class="opts" id="opts-grid"></div>
+    <div id="fb"></div>
+    <div class="btn-row">
+      <button class="btn-next" id="btn-next" onclick="nextQ()">السؤال التالي ←</button>
+      <button class="btn-end" onclick="endQuiz()">إنهاء الاختبار</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result">
+  <div class="res-inner">
+    <div class="res-circle">
+      <span class="res-pct" id="res-pct">0%</span>
+      <span class="res-lbl">النتيجة النهائية</span>
+    </div>
+    <div class="res-title" id="res-title">أحسنت!</div>
+    <div class="res-msg" id="res-msg"></div>
+    <div class="res-stats">
+      <div class="stat-b sc"><div class="stat-n" id="r-correct">0</div><div class="stat-l">صحيح</div></div>
+      <div class="stat-b sw"><div class="stat-n" id="r-wrong">0</div><div class="stat-l">خطأ</div></div>
+      <div class="stat-b st"><div class="stat-n" id="r-score">0</div><div class="stat-l">النقاط</div></div>
+    </div>
+    <button class="btn-restart" onclick="restart()">🔄 إعادة الاختبار</button>
+    <div class="review-section">
+      <div class="review-title">📋 مراجعة الإجابات</div>
+      <div id="review-list"></div>
+    </div>
+  </div>
+  <div class="contact-bar">
+    للتواصل والانضمام للمعسكر التدريبي: <a href="https://wa.me/201505191893">واتس 015051918193</a> | 
+    إعداد: مستر محمد سيد &amp; مس نورهان إبراهيم | مقدم من صفحة ببساطة
+  </div>
+</div>
+
+<script>
+const Q=[
+{q:"تعريف التقويم هو:",o:["إعطاء قيمة كمية لأداء الطالب كالدرجة","تقدير قيمة لفظية للطالب كتقدير جيد أو ضعيف","عملية منظمة يُصدر بها حكم ويُتخذ قرار بشأن أداء الطالب","قياس مستوى التحصيل الدراسي فقط"],c:2},
+{q:"ما الفرق بين القياس والتقييم؟",o:["القياس لفظي والتقييم رقمي","القياس رقمي كالدرجة والتقييم لفظي كتقدير جيد","كلاهما يعني نفس الشيء","القياس يصدر حكماً والتقييم يعطي درجة"],c:1},
+{q:"التقويم الذي يُجرى قبل الدرس لقياس المعرفة السابقة للطالب يُسمى:",o:["التقويم التكويني","التقويم التشخيصي","التقويم القبلي","التقويم الختامي"],c:2},
+{q:"التقويم الذي يُسمى أيضاً التشكيلي والبنائي والمستمر ويحدث أثناء سير الدرس هو:",o:["التقويم القبلي","التقويم التكويني","التقويم الختامي","التقويم التشخيصي"],c:1},
+{q:"أي نوع من التقويم يهدف إلى تحديد نقاط القوة والضعف ووضع علاج لها؟",o:["التقويم التكويني","التقويم القبلي","التقويم التشخيصي","التقويم الختامي"],c:2},
+{q:"التقويم الذي يُسمى البعدي والنهائي والتجميعي ويُستخدم لتحديد نجاح أو رسوب الطالب هو:",o:["التقويم التكويني","التقويم التشخيصي","التقويم القبلي","التقويم الختامي"],c:3},
+{q:"في التقويم محكي المرجع، تُفسَّر نتائج الطالب:",o:["بالمقارنة مع أداء زملائه","وفقاً لمحك ثابت أو مستواه الذاتي دون مقارنة بالآخرين","بالنسبة لمتوسط درجات المجموعة","مع نتائج اختبار سابق أجراه"],c:1},
+{q:"في التقويم معياري المرجع، تُفسَّر نتائج الطالب:",o:["بمحك ثابت مسبقاً","بمقارنة أداء الطالب بأداء أقرانه في نفس الفصل","بمقارنة درجته باختبار سابق له","وفقاً لمستواه الذاتي فقط"],c:1},
+{q:"أي من التالي يُعدّ تعريفاً دقيقاً للتقويم الواقعي؟",o:["اختبار ورقي تقليدي يقيس الحفظ","تقويم يقيس شخصية الطالب بشتى جوانبها وينمي مهاراته الحياتية الحقيقية","تقويم يقارن الطالب بمجموعته المعيارية","تقويم يتم في نهاية الفصل الدراسي"],c:1},
+{q:"التقويم الذي يُسمى أيضاً التقويم البديل والتقويم الحقيقي والتقويم الشامل هو:",o:["التقويم التقليدي","التقويم القبلي","التقويم القائم على الأداء","التقويم الانتقائي"],c:2},
+{q:"ما المقصود بالتغذية الراجعة في العملية التعليمية؟",o:["أسلوب عقاب للطالب المقصر","عملية مصاحبة للتقويم التكويني تهدف لتحسين أداء الطالب وتعريفه بنقاط قوته وضعفه","إعطاء الطالب درجة نهائية في نهاية الفصل","تقييم المعلم لطريقة تدريسه فقط"],c:1},
+{q:"قام معلم بإجراء تقويم لطلابه من أجل التعرف على مدى تقدمهم في تحقيق الأهداف ومدى استيعابهم للدرس. هذا النوع من التقويم هو:",o:["التقويم القبلي","التقويم الختامي","التقويم التكويني","التقويم التشخيصي"],c:2},
+{q:"عندما يقوم المعلم بصياغة نتائج الطالب في صورة تقريرية لاتخاذ قرار بشأن تطوير الموقف التعليمي، فإن ذلك هو:",o:["التقويم التكويني","التقويم الختامي","التقويم القبلي","التقويم التشخيصي"],c:1},
+{q:"أي من أساليب التقويم التالية يُستخدم لتقويم المجال الوجداني (الميول والاتجاهات)؟",o:["الاختبارات التحصيلية","الاختبارات الموضوعية","الاستبانات ومقاييس الاتجاهات","اختبارات الأداء"],c:2},
+{q:"تصنيف الأهداف السلوكية إلى معرفية ووجدانية ومهارية يعود إلى العلماء:",o:["بياجيه وإريكسون وفيجوتسكي","بلوم وكراثول وسمبسون","واطسون وسكنر وثورندايك","جاردنر وباندورا وفرويد"],c:1},
+{q:"في تصنيف بلوم التقليدي للأهداف المعرفية، ما هي المستويات العليا؟",o:["التذكر والفهم والتطبيق","التطبيق والتحليل والتركيب","التحليل والتركيب والتقويم","الفهم والتطبيق والتحليل"],c:2},
+{q:"الهدف التدريسي السلوكي هو:",o:["هدف عام يتحقق خلال المرحلة الدراسية كاملة","هدف مرتبط بمقرر دراسي كامل","هدف محدد بدرس واحد يكتبه المعلم في دفتر التحضير","هدف يحدد فلسفة المجتمع التعليمية"],c:2},
+{q:"شروط صياغة الهدف السلوكي الصحيح أن يحتوي على:",o:["فعل ماضٍ + اسم الطالب + المحتوى","أن + فعل مضارع سلوكي + الطالب + المحتوى","فعل أمر + المحتوى فقط","سؤال + إجابة + تقييم"],c:1},
+{q:"أي من العبارات التالية تُمثل هدفاً تدريسياً سلوكياً صحيحاً؟",o:["أن يفهم الطالب درس الضرب","أن يعدّد الطالب مراحل النمو المعرفي الأربع عند بياجيه","تدريس مراحل النمو للطلاب","يتعلم الطالب أنواع التقويم"],c:1},
+{q:"أهداف المرحلة الدراسية تُصنَّف كـ:",o:["أهداف تدريسية سلوكية","أهداف تعليمية","أهداف تربوية","أهداف إجرائية"],c:2},
+{q:"مؤسس المدرسة السلوكية في علم النفس هو:",o:["جان بياجيه","سيغموند فرويد","جون واطسون","إريك إريكسون"],c:2},
+{q:"صاحب نظرية الاشتراط الإجرائي القائمة على التعزيز والعقاب هو:",o:["بافلوف","واطسون","سكنر","ثورندايك"],c:2},
+{q:"صاحب نظرية التعلم الشرطي الكلاسيكي (تجربة الكلب واللعاب) هو:",o:["سكنر","ثورندايك","بافلوف","باندورا"],c:2},
+{q:"صاحب نظرية التعلم الاجتماعي (النمذجة والملاحظة) هو:",o:["فرويد","باندورا","بياجيه","إريكسون"],c:1},
+{q:"قسّم العالم جان بياجيه مراحل النمو المعرفي إلى كم مرحلة؟",o:["ثلاث","أربع","خمس","ست"],c:1},
+{q:"مرحلة ما قبل العمليات عند بياجيه تمتد من:",o:["الميلاد حتى عمر سنتين","سنتين حتى ست أو سبع سنوات","ست سنوات حتى اثنتي عشرة سنة","اثنتي عشرة سنة فما فوق"],c:1},
+{q:"السلوك السائد في مرحلة ما قبل العمليات عند بياجيه هو:",o:["التفكير المنطقي المجرد","التمركز حول الذات","مفهوم الاحتفاظ","التصنيف متعدد الأبعاد"],c:1},
+{q:"المرحلة التي يدرك فيها الطالب أن الأشياء تحتفظ بهويتها رغم التغييرات الظاهرية تُسمى مرحلة:",o:["ما قبل العمليات","الحس حركي","العمليات المحسوسة (العيانية)","العمليات المجردة"],c:2},
+{q:"قسّم إريك إريكسون النمو النفسي الاجتماعي إلى كم مرحلة؟",o:["أربع","ست","سبع","ثماني"],c:3},
+{q:"مرحلة الهوية مقابل اضطراب الهوية عند إريكسون تتوافق مع مرحلة:",o:["الطفولة المبكرة","الطفولة المتوسطة","المراهقة (10-18 سنة)","الشباب"],c:2},
+{q:"مفهوم 'منطقة النمو الوشيك' (ZPD) من مفاهيم نظرية:",o:["جان بياجيه","النظرية السلوكية","البنائية الاجتماعية لفيجوتسكي","التحليل النفسي لفرويد"],c:2},
+{q:"أول من أنشأ مختبراً لعلم النفس التجريبي في العالم عام 1879م هو:",o:["فرويد","واطسون","فونت","بياجيه"],c:2},
+{q:"التعزيز الإيجابي يعني:",o:["إزالة مثير منفر بعد السلوك المرغوب","إضافة مثير منفر بعد السلوك غير المرغوب","تقديم مثير سار ومكافأة على السلوك المرغوب فيه لزيادة تكراره","حرمان الطالب من شيء يرغبه"],c:2},
+{q:"إذا أعفى المعلم الطالبَ من واجب منزلي إضافي لأنه استمع بانتباه، فهذا يُسمى:",o:["تعزيز إيجابي","تعزيز سلبي","عقاب إيجابي","عقاب سلبي"],c:1},
+{q:"إلزام الطالب بكتابة الدرس ثلاث مرات بسبب إهماله يُعدّ:",o:["تعزيزاً إيجابياً","تعزيزاً سلبياً","عقاباً إيجابياً","عقاباً سلبياً"],c:2},
+{q:"حرمان الطالب من حصة الألعاب البدنية بسبب مشاغبته يُعدّ:",o:["تعزيزاً إيجابياً","تعزيزاً سلبياً","عقاباً إيجابياً","عقاباً سلبياً"],c:3},
+{q:"استراتيجية التدريس التي يقوم فيها المعلم بعرض الدرس شفهياً والطلاب مستمعون هي:",o:["استراتيجية المناقشة","استراتيجية المحاضرة (الإلقاء)","استراتيجية لعب الأدوار","استراتيجية حل المشكلات"],c:1},
+{q:"أسلوب يُمثّل مهارات من الواقع في موقف مصطنع ويُستخدم عند وجود محادثة بين شخصين هو:",o:["استراتيجية العصف الذهني","استراتيجية الصف المقلوب","استراتيجية لعب الأدوار","استراتيجية جدول KWL"],c:2},
+{q:"في استراتيجية القبعات الست، القبعة الخضراء ترمز إلى:",o:["التفكير العاطفي","التفكير المتشائم","التفكير الإبداعي وابتكار كل شيء جديد","التفكير الرقمي وجمع المعلومات"],c:2},
+{q:"في استراتيجية الصف المقلوب (Flipped Classroom):",o:["يشرح المعلم الدرس في الفصل فقط ثم يعطي الواجب","يشاهد الطالب الدرس في المنزل ثم يناقش ويطبق داخل المدرسة","يتعلم الطالب بمفرده دون إشراف المعلم","يقوم الطالب بتعليم زملائه داخل الفصل"],c:1},
+{q:"استراتيجية العصف الذهني هي:",o:["حل مسألة رياضية بطرق متعددة","عملية سرد وجمع الأفكار الإبداعية دون نقدها في مرحلتها الأولى","تقسيم الطلاب إلى مجموعات للتعاون","وضع خطة شاملة للدرس"],c:1},
+{q:"صعوبات القراءة تُسمى طبياً وتربوياً:",o:["ديسجرافيا","دسكلكوليا","ديسلكسيا","ديسبراكسيا"],c:2},
+{q:"صعوبات الكتابة تُسمى:",o:["ديسلكسيا","ديسجرافيا","دسكلكوليا","ديسبراكسيا"],c:1},
+{q:"أهم مميزات الأسئلة الموضوعية:",o:["تسمح للطالب بالتعبير الحر وتمنح إجابات متنوعة","الموضوعية في التصحيح وعدم تأثرها بذاتية المصحح وشمولية المنهج","سهولة إعدادها وسرعة صياغتها","تقيس المستويات العليا كالتحليل والتركيب"],c:1},
+{q:"أبرز عيوب الأسئلة المقالية:",o:["صعوبة التصحيح السريع فقط","الذاتية في التصحيح وتأثرها بخط وأسلوب الطالب وافتقارها للشمولية","سهولة التخمين فيها","عدم قياسها للمستويات العليا"],c:1},
+{q:"المرشد الطالبي في المدرسة هو:",o:["المعلم المناوب المسؤول عن الانضباط","الشخص المكلف بتقديم خدمات التوجيه والإرشاد وتنمية القيم الخلقية عند الطالب","مدير المدرسة المسؤول عن جميع الطلاب","ولي أمر الطالب"],c:1},
+{q:"مراعاة الفروق الفردية وتقديم تعليم يناسب كل طالب يُعدّ تفعيلاً لاستراتيجية:",o:["الصف المقلوب","التعلم التعاوني","التعليم المتمايز","لعب الأدوار"],c:2},
+{q:"أي نوع الصدق يناسب الاختبارات التحصيلية المدرسية بدرجة كبيرة؟",o:["صدق المفهوم","صدق المحتوى","الصدق التنبؤي","الصدق التلازمي"],c:1},
+{q:"الخطة قصيرة المدى في التدريس ترتبط بها مباشرة:",o:["الأهداف التربوية العامة","الأهداف التعليمية","الأهداف التدريسية السلوكية الإجرائية","غايات المجتمع الكبرى"],c:2},
+{q:"طالب لديه قدرة عالية على حفظ الأرقام وإجراء العمليات الحسابية السريعة يعد ذلك ذكاءً:",o:["لغوياً","اجتماعياً","بصرياً مكانياً","رياضياً منطقياً"],c:3},
+{q:"قام معلم بعمل بطاقات مجسمة لتضاريس مصر ووزعها على الطلاب. هذه الطريقة تناسب مرحلة:",o:["ما قبل العمليات","العمليات المحسوسة (العيانية)","العمليات المجردة","الحس حركي"],c:1},
+];
+
+let cur=0,score=0,correct=0,wrong=0,answered=false,timer=null,rem=30,quizDone=false;
+const LOG=[];
+const LTRS=['أ','ب','ج','د'];
+
+function startQuiz(){
+  document.getElementById('cover').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  renderQ();
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timer);
+  rem=30;
+  updateTimer();
+  timer=setInterval(()=>{
+    if(quizDone)return;
+    rem--;
+    updateTimer();
+    if(rem<=0){clearInterval(timer);autoNext();}
+  },1000);
+}
+
+function updateTimer(){
+  const el=document.getElementById('timer-disp');
+  const s=String(rem).padStart(2,'0');
+  el.textContent='00:'+s;
+  el.className=rem<=10?'danger':'';
+  document.getElementById('tbar').style.width=(rem/30*100)+'%';
+}
+
+function autoNext(){
+  if(answered)return;
+  answered=true;
+  wrong++;
+  LOG.push({q:Q[cur],chosen:-1,correct:Q[cur].c});
+  const fb=document.getElementById('fb');
+  fb.textContent='⏰ انتهى الوقت! الإجابة الصحيحة: '+Q[cur].o[Q[cur].c];
+  fb.className='show wf';
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  document.querySelectorAll('.opt')[Q[cur].c].classList.add('correct');
+  showNext();
+}
+
+function renderQ(){
+  answered=false;
+  const q=Q[cur];
+  document.getElementById('q-num').textContent='السؤال '+(cur+1);
+  document.getElementById('q-text').textContent=q.q;
+  const grid=document.getElementById('opts-grid');
+  grid.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span class="opt-ltr">${LTRS[i]}</span>${opt}`;
+    b.onclick=()=>choose(i,b);
+    grid.appendChild(b);
+  });
+  const fb=document.getElementById('fb');
+  fb.className='';fb.style.display='none';fb.textContent='';
+  document.getElementById('btn-next').style.display='none';
+  const pct=Math.round(cur/Q.length*100);
+  document.getElementById('prog-txt').textContent='السؤال '+(cur+1)+' من '+Q.length;
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('score-disp').textContent=score;
+}
+
+function choose(idx,btn){
+  if(answered)return;
+  answered=true;
+  clearInterval(timer);
+  const q=Q[cur];
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('fb');
+  LOG.push({q:q,chosen:idx,correct:q.c});
+  if(idx===q.c){
+    btn.classList.add('correct');
+    score+=10;correct++;
+    fb.textContent='✅ إجابة صحيحة! +10 نقاط';
+    fb.className='show cf';
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.opt')[q.c].classList.add('correct');
+    wrong++;
+    fb.textContent='❌ إجابة خاطئة! الصحيح: '+q.o[q.c];
+    fb.className='show wf';
+  }
+  fb.style.display='block';
+  document.getElementById('score-disp').textContent=score;
+  showNext();
+}
+
+function showNext(){
+  const nb=document.getElementById('btn-next');
+  nb.style.display='block';
+  nb.textContent=cur<Q.length-1?'السؤال التالي ←':'عرض النتيجة 🏆';
+}
+
+function nextQ(){
+  cur++;
+  if(cur>=Q.length){endQuiz();}
+  else{renderQ();startTimer();}
+}
+
+function endQuiz(){
+  quizDone=true;clearInterval(timer);
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('result').style.display='block';
+  const pct=Math.round(correct/Q.length*100);
+  document.getElementById('res-pct').textContent=pct+'%';
+  document.getElementById('r-correct').textContent=correct;
+  document.getElementById('r-wrong').textContent=Q.length-correct;
+  document.getElementById('r-score').textContent=score;
+  let t='',m='';
+  if(pct===100){t='🌟 مثالي تماماً!';m='أجبت على جميع الأسئلة إجابة صحيحة — أداء استثنائي!';}
+  else if(pct>=85){t='🎉 ممتاز!';m='نتيجة رائعة تعكس مستوى إعدادك القوي لاختبارات الجهاز المركزي!';}
+  else if(pct>=70){t='👍 جيد جداً';m='نتيجة جيدة، استمر في المراجعة لضمان النجاح في الاختبار الفعلي.';}
+  else if(pct>=50){t='📚 مقبول';m='تحتاج مراجعة المحاور الأساسية مرة أخرى مع مستر محمد سيد ومس نورهان.';}
+  else{t='💪 أعد المحاولة';m='لا تيأس! راجع شرح التربوي من صفحة ببساطة وأعد الاختبار.';}
+  document.getElementById('res-title').textContent=t;
+  document.getElementById('res-msg').textContent=m;
+  buildReview();
+}
+
+function buildReview(){
+  const el=document.getElementById('review-list');
+  el.innerHTML='';
+  LOG.forEach((l,i)=>{
+    const d=document.createElement('div');
+    d.className='review-item';
+    let inner=`<div class="ri-num">السؤال ${i+1}</div><div class="ri-q">${l.q.q}</div><div class="ri-row">`;
+    if(l.chosen===-1){
+      inner+=`<div class="ri-ans w">⏰ انتهى الوقت — لم تُجب</div>`;
+    } else if(l.chosen===l.correct){
+      inner+=`<div class="ri-ans c">✅ إجابتك الصحيحة: ${l.q.o[l.chosen]}</div>`;
+    } else {
+      inner+=`<div class="ri-ans w">❌ إجابتك: ${l.q.o[l.chosen]}</div>`;
+      inner+=`<div class="ri-ans r">✅ الصحيح: ${l.q.o[l.correct]}</div>`;
+    }
+    inner+='</div>';
+    d.innerHTML=inner;
+    el.appendChild(d);
+  });
+}
+
+function restart(){
+  cur=0;score=0;correct=0;wrong=0;answered=false;quizDone=false;
+  LOG.length=0;
+  document.getElementById('result').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  renderQ();startTimer();
+}
+</script>
+</body>
+</html>
